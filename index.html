@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Skewed Arcade · @iamskewed</title>
+<meta name="claude:search" content="The Skewed Arcade by @iamskewed: a retro pixel arcade website of quant trading games with a black swan mascot, chiptune sound effects, a scrolling stock ticker and arcade-cabinet cards. Players try the Coin Flip Challenge, the 37% Rule, Monty Hall, a Martingale roulette table, Turkey Day, Real or Random charts, Pairs Trader, Wald's Plane and The Overfitter, then unlock achievements and high scores. A Lab section holds trading risk calculators.">
+<meta name="description" content="Playable quant trading games from the @iamskewed reels. Bet on a rigged coin, trade a breaking pair, find the lucky fund manager. No tips, just the maths.">
+<meta name="theme-color" content="#121317">
+<meta property="og:title" content="The Skewed Arcade · @iamskewed">
+<meta property="og:description" content="Play the maths that blows up traders. 10 quant games, 5 risk tools and 100 Cheat Codes, chiptune included.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="boot" role="button" tabindex="0" aria-label="Start the arcade"><div class="boot-in"><pre class="mono"></pre><p class="tap pix" hidden>PRESS ANY KEY OR TAP TO START</p></div></div>
+
+<div class="ticker mono" id="ticker" aria-label="Lessons from the arcade, as a stock ticker"></div>
+<header class="top"><div class="wrap">
+ <a class="logo pix" href="#home" aria-label="The Skewed Arcade home"><span class="swan-slot" data-cls="logo-swan"></span>@iamskewed</a>
+ <nav class="nav mono"><a href="#learn" data-nav="learn">Learn</a><a href="#play" data-nav="play">Play</a><a href="#test" data-nav="test">Test</a></nav>
+ <button class="srch-btn mono" id="srch-open" aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search 100 codes, 10 games, 11 blow-ups…</span><kbd>Ctrl K</kbd></button>
+ <div class="snd" aria-label="Sound settings"><button class="ctl" id="snd"></button><button class="ctl" id="mus"></button></div>
+</div></header>
+
+<main id="home-view">
+<div data-show="home">
+<!-- ===== DESKTOP HOME ===== -->
+<div class="hm-desk"><div class="wrap">
+ <section class="hm-hero">
+  <div class="hm-hero-l">
+   <p class="mono hm-kick">10 QUESTIONS · 2 MINUTES · YOUR RISK CHECK</p>
+   <h1>Which famous trader do you <em>trade like?</em></h1>
+   <p class="hm-sub">Thorp, Simons, Soros, Taleb, Jhunjhunwala… or Harshad Mehta. Answer honestly and the swan tells you who you sound like, and what your sizing really risks.</p>
+   <div class="btns"><a class="btn big" href="#persona" id="hm-cta">Find your persona →</a><a class="btn ghost big" href="#learn">Just explore</a></div>
+  </div>
+  <div class="hm-fan" aria-hidden="true">
+   <div class="pcard l" style="--pc:#7BD389"><span class="mono">PERSONA</span><b>The Turtle</b><i>Richard Dennis</i></div>
+   <div class="pcard r" style="--pc:#D34843"><span class="mono">CAUTIONARY</span><b>The Leverage Bull</b><i>Harshad Mehta</i></div>
+   <div class="pcard c" style="--pc:#C08BFF" id="hm-pcard"><span class="mono">YOUR PERSONA · 82% MATCH</span><b>The Tail Hunter</b><i>You trade like Nassim Taleb</i><span class="swan-slot" data-cls="pc-swan"></span></div>
+  </div>
+ </section>
+ <div class="hm-welcome mono" id="hm-welcome" hidden></div>
+ <section class="hm-sec">
+  <div class="hm-head"><h2>Today in the <span class="pix">Skewed Times</span></h2><span class="mono" id="hm-date"></span></div>
+  <div class="hm-daily" id="hm-daily"></div>
+ </section>
+ <section class="hm-sec"><div class="hm-hall">
+  <div class="hm-head"><h2>The Hall of <span style="color:var(--red)">Blow-ups</span></h2><a class="mono hm-link" href="#blowups">Walk all 11 exhibits →</a></div>
+  <p class="hm-p">Famous funds and traders that went to zero. Pick a tombstone, read the autopsy.</p>
+  <div class="hm-tombs" id="hm-tombs"></div>
+ </div></section>
+ <section class="hm-sec">
+  <h2 class="hm-h2">Pick a door</h2>
+  <div class="hm-doors">
+   <a class="door" href="#learn" data-sfx="hover"><span class="pix" style="color:var(--blue)">LEARN</span><p>100 Cheat Codes, the Hall of Blow-ups and 40 dates of market history.</p><i class="mono">Codes · Blow-ups · History →</i></a>
+   <a class="door" href="#play" data-sfx="hover"><span class="pix" style="color:var(--or)">PLAY</span><p>10 arcade games where the maths fights back: Coin Flip, Martingale, Pairs Trader and more.</p><i class="mono">Enter the arcade →</i></a>
+   <a class="door" href="#test" data-sfx="hover"><span class="pix" style="color:var(--good)">TEST</span><p>Risk of ruin, Kelly sizing, drawdowns, Monte Carlo. Put your own numbers in.</p><i class="mono">Open the Lab →</i></a>
+  </div>
+ </section>
+ <section class="hm-sec"><div class="hm-follow"><span class="swan-slot" data-cls="fol-swan"></span><div><h2>New reels every week</h2><p>Quant ideas, fat tails and untold finance stories in 60 seconds. Every reel gets a page here.</p></div><div class="btns"><a class="btn" href="https://instagram.com/iamskewed">Follow @iamskewed</a><a class="btn ghost" href="https://x.com/iamskewedd">X · @iamskewedd</a></div></div></section>
+</div></div>
+
+<!-- ===== PHONE HOME ===== -->
+<div class="hm-phone">
+ <section class="ph-top">
+  <span class="swan-slot" data-cls="ph-swan"></span>
+  <h1>Which famous trader do you <em>trade like?</em></h1>
+  <p>10 questions. Your trading DNA and a risk check on your own sizing.</p>
+  <a class="btn big ph-cta" href="#persona" id="ph-cta">Find your persona →</a>
+ </section>
+ <section class="ph-tiles">
+  <a href="#blowups" class="ph-tile red"><b>11</b><span>Hall of Blow-ups</span></a>
+  <a href="#learn" class="ph-tile"><b style="color:var(--blue)">100</b><span>Cheat Codes</span></a>
+  <a href="#play" class="ph-tile"><b style="color:var(--or)">10</b><span>Arcade games</span></a>
+  <a href="#test" class="ph-tile"><b style="color:var(--good)">5</b><span>Risk tools</span></a>
+ </section>
+ <div class="ph-welcome mono" id="ph-welcome" hidden></div>
+ <a class="ph-otd" id="ph-otd" href="#history"></a>
+ <div class="ph-div mono">WHY MOST TRADERS BLOW UP ↓</div>
+ <section class="ph-big"><b>93%</b><p>of individual F&amp;O traders lost money in FY22–FY24.</p><span class="mono">SOURCE: SEBI STUDY, 2024</span></section>
+ <section class="ph-card"><span class="pix" style="color:var(--red)">1 · LEVERAGE</span><h2>A 20% fall at different leverage</h2>
+  <div class="ph-bars mono"><div><span>1×</span><i style="width:20%"></i><b>−20%</b></div><div><span>2×</span><i style="width:40%"></i><b>−40%</b></div><div><span>5×</span><i class="hot" style="width:100%"></i><b style="color:var(--red)">−100%</b></div></div>
+  <a class="mono ph-more" href="#code-leverage">Read: Leverage →</a></section>
+ <section class="ph-card"><span class="pix" style="color:var(--yel)">2 · SIZING</span><h2>10 losses in a row cost you…</h2>
+  <div class="ph-bars wide mono"><div><span>1%/trade</span><i class="ok" style="width:15%"></i><b>−9.6%</b></div><div><span>5%/trade</span><i style="width:62%"></i><b>−40%</b></div><div><span>10%/trade</span><i class="hot" style="width:100%"></i><b style="color:var(--red)">−65%</b></div></div>
+  <a class="mono ph-more" href="#risk-of-ruin">Try it: Risk of ruin →</a></section>
+ <section class="ph-card"><span class="pix" style="color:var(--pur,#C08BFF)">3 · FAT TAILS</span><h2>"Once in 14,000 years" keeps happening</h2>
+  <svg viewBox="0 0 600 220" role="img" aria-label="A thin bell curve compared with a fat-tailed curve"><path d="M20 200 H580" stroke="#2A2D36" stroke-width="2"/><path d="M20 199 C200 198 240 30 300 30 C360 30 400 198 580 199" fill="none" stroke="#9A9AA3" stroke-width="4" stroke-dasharray="8 8"/><path d="M20 184 C120 180 220 60 300 60 C380 60 480 180 580 184" fill="none" stroke="#FF7A3D" stroke-width="6"/><circle cx="60" cy="184" r="12" fill="#D34843"/></svg>
+  <p>Real markets crash far more often than bell-curve maths says.</p>
+  <a class="mono ph-more" href="#code-fat-tails">Read: Fat Tails →</a></section>
+ <section class="ph-hall"><span class="pix" style="color:var(--or)">4 · THE HALL OF BLOW-UPS</span><h2>Smart money learned it the hard way</h2><div class="ph-tombs" id="ph-tombs"></div><a class="btn ghost ph-wide" href="#blowups">Walk all 11 exhibits →</a></section>
+ <section class="ph-end"><span class="swan-slot" data-cls="ph-swan2"></span><h2>So which kind of trader are you?</h2><a class="btn big ph-cta" href="#persona">Take the 10-question quiz</a></section>
+ <section class="ph-soc"><a class="btn ghost" href="https://instagram.com/iamskewed">Instagram</a><a class="btn ghost" href="https://x.com/iamskewedd">X</a></section>
+</div>
+</div>
+
+<section class="band sec-top" data-show="learn"><div class="wrap">
+ <div class="sec-head"><h2 class="pix">Learn</h2><p>Quant ideas in plain words, the funds that blew up, and the dates markets never forget.</p></div>
+ <div class="learn-tiles">
+  <a class="promo" href="#codes"><span class="mono k2" style="color:var(--blue)">100 CHEAT CODES</span><b>Quant ideas, 2 minutes each</b><span>Kelly, fat tails, IV crush, biases… one picture, plain words, the catch.</span></a>
+  <a class="promo" href="#blowups"><span class="mono k2" style="color:var(--red)">HALL OF BLOW-UPS</span><b>11 autopsies of famous disasters</b><span>LTCM, Barings, the 1992 scam, Archegos and more.</span></a>
+  <a class="promo" href="#history"><span class="mono k2">MARKET HISTORY</span><b>40 dates markets never forget</b><span>Crashes, squeezes and rescues by calendar date.</span></a>
+ </div>
+</div></section>
+<section class="band hero" data-show="play"><div class="wrap">
+ <div class="cabinet">
+  <div class="marquee pix"><span>THE SKEWED ARCADE</span></div>
+  <div class="bezel"><div class="screen">
+   <div class="scr-hud pix"><span>1UP</span><span>10 CABINETS</span><span>CREDIT 01</span></div>
+   <h1>Play the maths that <em>blows up</em> traders.</h1>
+   <div class="stage"><span class="swan-slot" data-cls="hero-swan"></span><span class="water"></span></div>
+   <p class="attract pix" id="attract" aria-live="off"></p>
+   <button class="coin-slot pix" id="coin-slot">INSERT COIN</button>
+  </div></div>
+  <div class="deck"><span class="stick" aria-hidden="true"><i></i></span><button class="arc-btn pix" id="start-btn">START</button><span class="deck-l pix">RANDOM<br>GAME</span><span class="arc-dot" aria-hidden="true"></span><span class="arc-dot b" aria-hidden="true"></span></div>
+ </div>
+ <p class="hero-sub">The reels, but playable. Bet on a rigged coin, hunt a flat, trust a farmer, trade a pair that's about to break. <b>No tips. No signals. Just the maths.</b></p>
+</div></section>
+
+<section class="band sec" id="arcade" data-show="play"><div class="wrap">
+ <div class="sec-head"><h2 class="pix">Arcade</h2><p>Ten cabinets. Each one turns one quant idea into a two-minute game, with the real maths on the end screen.</p></div>
+ <div class="cabs" id="arcade-grid"></div>
+</div></section>
+
+<section class="band" aria-label="Your progress" data-show="play"><div class="wrap"><div class="player" id="player"></div></div></section>
+
+<section class="band sec" id="lab" data-show="test"><div class="wrap">
+ <div class="sec-head"><h2 class="pix">Lab</h2><p>Calculators for the boring part that actually decides whether you survive: how much to risk.</p></div>
+ <div class="tools" id="lab-list"></div>
+</div></section>
+
+<section class="band" data-show="test"><div class="wrap"><a class="promo test-persona" href="#persona"><span class="mono k2" style="color:#C08BFF">TEST YOURSELF · FIND YOUR PERSONA</span><b>Which famous trader do you trade like?</b><span>10 questions, your trading DNA and a personal risk check on your own sizing.</span></a></div></section>
+
+<section class="band sec" id="codes" data-show="learn"><div class="wrap">
+ <div class="sec-head"><h2 class="pix">Cheat Codes</h2><p>100 quant ideas explained like the reels: one picture, plain words, the catch. Two minutes each, no maths degree needed.</p></div>
+ <div class="code-tools"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="code-q" type="search" placeholder="Search cheat codes… try “kelly”, “bias” or “crash”" aria-label="Search cheat codes" autocomplete="off"><kbd class="mono">/</kbd></label><div class="chips" id="code-cats" aria-label="Filter by category"></div></div>
+ <p class="mono count" id="code-count"></p>
+ <div class="codes" id="code-grid"></div>
+</div></section>
+
+<section class="band about" id="about" data-show="about"><div class="wrap">
+ <span class="swan-slot" data-cls="about-swan"></span>
+ <div><h2>Who's behind this</h2>
+ <p>@iamskewed makes 60-second reels about quant trading, fat tails and the maths that quietly wrecks traders. This arcade is where those reels become something you can play, lose at and (hopefully) remember.</p>
+ <p>Everything here is a simulation or uses historical data at least 30 days old. Nothing is a recommendation. If a game teaches you to size smaller, it did its job.</p>
+ <div class="btns"><a class="btn" href="https://instagram.com/iamskewed">Follow on Instagram</a><a class="btn ghost" href="https://x.com/iamskewedd">X · @iamskewedd</a></div></div>
+</div></section>
+</main>
+
+<main id="game-view" hidden></main>
+
+<footer><div class="wrap">
+ <span class="pix" style="color:var(--ink)">© @iamskewed</span>
+ <span>Educational only. Not investment advice. Games use simulated data, except Real or Random (real prices, at least 30 days old).</span>
+ <span><a href="#about">About</a> · <a href="https://instagram.com/iamskewed">Instagram</a> · <a href="https://x.com/iamskewedd">X</a></span>
+ <span class="mono" style="font-size:12px">Psst: this arcade has hidden cheat codes. Try typing KELLY.</span>
+</div></footer>
+<nav class="tabbar mono" aria-label="Main">
+ <a href="#" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg>Home</a>
+ <a href="#learn" data-tab="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg>Learn</a>
+ <a href="#play" data-tab="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4"/></svg>Play</a>
+ <a href="#test" data-tab="test"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/></svg>Test</a>
+ <button id="srch-tab" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</button>
+</nav>
+<div class="srch" id="srch" hidden role="dialog" aria-modal="true" aria-label="Search the site">
+ <div class="srch-box"><label class="srch-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="srch-q" type="search" placeholder="Search codes, games, tools, blow-ups, dates…" aria-label="Search" autocomplete="off"><button class="mono" id="srch-x" aria-label="Close search">ESC</button></label>
+ <div class="srch-res" id="srch-res" role="listbox"></div></div>
+</div>
+
+<script src="sfx.js"></script>
+<script src="codes/codes.js"></script>
+<script src="codes/codes2.js"></script>
+<script src="codes/deep1.js"></script>
+<script src="codes/deep2.js"></script>
+<script src="codes/deep3.js"></script>
+<script src="codes/deep4.js"></script>
+<script src="app.js"></script>
+<script src="games/deep.js"></script>
+<script src="features/blowups.js"></script>
+<script src="features/persona.js"></script>
+<script src="features/home.js"></script>
+<script src="games/coin-flip.js"></script>
+<script src="games/37-percent-rule.js"></script>
+<script src="games/monty-hall.js"></script>
+<script src="games/martingale.js"></script>
+<script src="games/turkey-day.js"></script>
+<script src="games/spot-the-genius.js"></script>
+<script src="games/real-data.js"></script>
+<script src="games/real-or-random.js"></script>
+<script src="games/pairs-trader.js"></script>
+<script src="games/walds-plane.js"></script>
+<script src="games/overfitter.js"></script>
+<script src="lab/risk-of-ruin.js"></script>
+<script src="lab/kelly-sizer.js"></script>
+<script src="lab/drawdown.js"></script>
+<script src="lab/vol-drag.js"></script>
+<script src="lab/monte-carlo.js"></script>
+<script>Arcade.start();</script>
+</body>
+</html>
